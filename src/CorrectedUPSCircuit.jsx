@@ -17,45 +17,75 @@ export default function CorrectedUPSCircuit() {
     const d2Conducting = !mainPowerOn;
 
     return (
-        <div className="w-full h-full bg-gradient-to-br from-blue-50 to-gray-100 p-6 overflow-auto">
+        <div className="w-full min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6 overflow-auto">
             <div className="max-w-6xl mx-auto">
-                <h1 className="text-3xl font-bold text-center mb-2">Router UPS with Hybrid Diode Configuration</h1>
-                <p className="text-center text-gray-600 mb-2">Optimal Solution - Schottky + Regular Diodes</p>
-                <p className="text-center text-sm text-green-600 mb-6">D1: Schottky (0.3V) | D2: Regular 1N5408 (0.7V) | Battery Max: 12V</p>
+                <h1 className="text-4xl font-bold text-center mb-3 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-pulse">Router UPS with Hybrid Diode Configuration</h1>
+                <p className="text-center text-gray-700 mb-2 text-lg font-medium">Optimal Solution - Schottky + Regular Diodes</p>
+                <p className="text-center text-sm font-semibold text-green-600 mb-8 px-4 py-2 bg-green-50 rounded-full inline-block">D1: Schottky (0.3V) | D2: Regular 1N5408 (0.7V) | Battery Max: 12V</p>
 
                 <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="flex items-center justify-between">
-                            <span className="text-lg font-semibold">Main Power:</span>
-                            <button
-                                onClick={() => setMainPowerOn(!mainPowerOn)}
-                                className={`relative w-20 h-10 rounded-full transition-colors ${mainPowerOn ? 'bg-green-500' : 'bg-red-500'
-                                    }`}
-                            >
-                                <div className={`absolute top-1 w-8 h-8 bg-white rounded-full shadow-md transition-transform ${mainPowerOn ? 'translate-x-10' : 'translate-x-1'
-                                    }`} />
-                            </button>
-                            <span className={`text-xl font-bold ${mainPowerOn ? 'text-green-600' : 'text-red-600'}`}>
-                                {mainPowerOn ? 'ON' : 'OFF'}
-                            </span>
-                        </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="flex flex-col items-center justify-center p-8 rounded-xl bg-gradient-to-r from-gray-50 to-gray-100 hover:from-gray-100 hover:to-gray-200 transition-all duration-300 shadow-md">
+                            <span className="text-2xl font-bold text-gray-800 mb-6">Main Power</span>
+                            <div className="flex flex-col items-center gap-4">
+                                <button
+                                    onClick={() => setMainPowerOn(!mainPowerOn)}
+                                    className="relative inline-flex h-20 w-40 items-center rounded-full transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-offset-4 focus:ring-blue-300"
+                                    style={{
+                                        backgroundColor: mainPowerOn ? '#22c55e' : '#ef4444',
+                                        boxShadow: mainPowerOn
+                                            ? '0 6px 16px rgba(34, 197, 94, 0.5), inset 0 2px 6px rgba(0,0,0,0.2)'
+                                            : '0 6px 16px rgba(239, 68, 68, 0.5), inset 0 2px 6px rgba(0,0,0,0.2)'
+                                    }}
+                                >
+                                    {/* ON label */}
+                                    <span className={`absolute left-5 text-xl font-bold transition-opacity duration-300 ${mainPowerOn ? 'opacity-100 text-white' : 'opacity-0'
+                                        }`}>
+                                        ON
+                                    </span>
 
-                        <div className="flex items-center justify-between">
-                            <span className="text-lg font-semibold">Battery: {batteryCharge}%</span>
+                                    {/* OFF label */}
+                                    <span className={`absolute right-4 text-xl font-bold transition-opacity duration-300 ${!mainPowerOn ? 'opacity-100 text-white' : 'opacity-0'
+                                        }`}>
+                                        OFF
+                                    </span>
+
+                                    {/* Slider knob */}
+                                    <span
+                                        className={`inline-block h-16 w-16 transform rounded-full bg-white shadow-xl transition-transform duration-300 ease-in-out border-4 border-gray-100 ${mainPowerOn ? 'translate-x-22' : 'translate-x-2'
+                                            }`}
+                                        style={{
+                                            transform: mainPowerOn ? 'translateX(5.5rem)' : 'translateX(0.5rem)',
+                                            boxShadow: '0 4px 10px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.8)'
+                                        }}
+                                    />
+                                </button>
+                                <span className={`text-3xl font-bold mt-4 transition-colors duration-300 ${mainPowerOn ? 'text-green-600' : 'text-red-600'
+                                    }`}>
+                                    {mainPowerOn ? 'ENABLED' : 'DISABLED'}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="flex items-center justify-between p-4 rounded-xl bg-gradient-to-r from-orange-50 to-yellow-50 hover:from-orange-100 hover:to-yellow-100 transition-all duration-300">
+                            <span className="text-lg font-bold text-gray-800">Battery: <span className="text-orange-600">{batteryCharge}%</span></span>
                             <input
                                 type="range"
                                 min="0"
                                 max="100"
                                 value={batteryCharge}
                                 onChange={(e) => setBatteryCharge(Number(e.target.value))}
-                                className="w-48"
+                                className="w-48 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500 hover:accent-orange-600 transition-all"
+                                style={{
+                                    background: `linear-gradient(to right, rgb(249 115 22) 0%, rgb(249 115 22) ${batteryCharge}%, rgb(229 231 235) ${batteryCharge}%, rgb(229 231 235) 100%)`
+                                }}
                             />
-                            <span className="text-lg font-bold text-orange-600">{batteryVoltage.toFixed(1)}V</span>
+                            <span className="text-lg font-bold text-orange-600 min-w-[60px] text-right">{batteryVoltage.toFixed(1)}V</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl p-8 mb-8 border border-gray-200/50 hover:shadow-3xl transition-all duration-300">
+
                     <svg viewBox="0 0 1200 600" className="w-full">
                         <rect width="1200" height="600" fill="#f8f9fa" />
 
@@ -168,8 +198,9 @@ export default function CorrectedUPSCircuit() {
                     </svg>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div className={`rounded-lg shadow-lg p-6 ${d1Conducting ? 'bg-green-50 border-2 border-green-400' : 'bg-gray-100 border-2 border-gray-400'}`}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div className={`rounded-2xl shadow-xl p-6 transform hover:scale-105 transition-all duration-300 ${d1Conducting ? 'bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-400 shadow-green-200' : 'bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-300'
+                        }`}>
                         <h3 className="text-xl font-bold mb-3">Main Power Path</h3>
                         <div className="space-y-2">
                             <div className="flex justify-between">
@@ -188,7 +219,8 @@ export default function CorrectedUPSCircuit() {
                         </div>
                     </div>
 
-                    <div className={`rounded-lg shadow-lg p-6 ${d2Conducting ? 'bg-orange-50 border-2 border-orange-400' : 'bg-gray-100 border-2 border-gray-400'}`}>
+                    <div className={`rounded-2xl shadow-xl p-6 transform hover:scale-105 transition-all duration-300 ${d2Conducting ? 'bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-400 shadow-orange-200' : 'bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-300'
+                        }`}>
                         <h3 className="text-xl font-bold mb-3">Battery Path</h3>
                         <div className="space-y-2">
                             <div className="flex justify-between">
@@ -208,7 +240,7 @@ export default function CorrectedUPSCircuit() {
                     </div>
                 </div>
 
-                <div className="bg-purple-50 border-4 border-purple-400 rounded-lg p-6 mb-6">
+                <div className="bg-gradient-to-r from-purple-50 via-purple-100 to-blue-50 border-4 border-purple-400 rounded-2xl shadow-2xl p-8 mb-8 hover:shadow-purple-300 transition-all duration-300">
                     <h2 className="text-2xl font-bold mb-4 text-purple-800">Why Hybrid Diodes Are Optimal</h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -291,7 +323,7 @@ export default function CorrectedUPSCircuit() {
                     </div>
                 </div>
 
-                <div className="bg-white border-2 border-gray-400 rounded-lg p-4 mb-6">
+                <div className="bg-white/90 backdrop-blur border-2 border-gray-300 rounded-2xl shadow-xl p-6 mb-8 hover:shadow-2xl transition-all duration-300">
                     <h3 className="text-lg font-bold mb-3">Component List</h3>
                     <table className="w-full text-sm">
                         <thead className="bg-gray-200">
@@ -347,7 +379,7 @@ export default function CorrectedUPSCircuit() {
                     </table>
                 </div>
 
-                <div className="bg-gradient-to-r from-green-100 to-blue-100 border-2 border-green-400 rounded-lg p-6">
+                <div className="bg-gradient-to-r from-green-100 via-green-50 to-blue-100 border-4 border-green-500 rounded-2xl shadow-2xl p-8 hover:shadow-green-300 transition-all duration-300">
                     <h3 className="text-2xl font-bold mb-3 text-green-800">✅ Optimal Solution: Hybrid Diode Configuration</h3>
                     <p className="mb-4">The best approach is using a Schottky diode for D1 (main path) and a regular diode for D2 (battery path), with battery voltage limited to 12V maximum.</p>
                     <ul className="space-y-2 list-disc list-inside">
